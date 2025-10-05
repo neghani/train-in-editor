@@ -1,0 +1,48 @@
+{
+  "id": "sample-lesson",
+  "type": "Lesson",
+  "version": "1.0.0",
+  "title": "Sample Lesson",
+  "description": "A sample lesson for testing",
+  "steps": [
+    {
+      "id": "step1",
+      "kind": "instruction",
+      "text": "This is a sample instruction step",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "echo 'Hello World'"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "echo 'Hello World'",
+          "expect": "Hello World"
+        }
+      ]
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "id": "q1",
+      "kind": "mcq",
+      "prompt": "What is the output of 'echo Hello World'?",
+      "choices": [
+        "Hello World",
+        "Goodbye World",
+        "No output"
+      ],
+      "answerIndex": 0,
+      "rationale": "The echo command outputs the text exactly as provided."
+    }
+  ],
+  "references": [
+    {
+      "title": "Echo Command Documentation",
+      "url": "https://en.wikipedia.org/wiki/Echo_(command)",
+      "description": "Basic information about the echo command"
+    }
+  ]
+}

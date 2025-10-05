@@ -1,0 +1,149 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Management
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  role      Role     @default(STUDENT)
+  cohort_id String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relations
+  enrollments Enrollment[]
+  submissions Submission[]
+  progress    Progress[]
+  cros        CRO[]
+
+  @@map("users")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+// Content Resource Objects (CROs)
+model CRO {
+  id        String   @id
+  type      CROType
+  json      Json
+  version   String
+  owner_id  String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relations
+  owner      User         @relation(fields: [owner_id], references: [id], onDelete: Cascade)
+  submissions Submission[]
+
+  @@map("cros")
+}
+
+enum CROType {
+  PROGRAM
+  LESSON
+  QUIZ
+  DSA_PROBLEM
+  ASSESSMENT
+  REFERENCE
+}
+
+// Program Enrollments
+model Enrollment {
+  user_id    String
+  program_id String
+  progress   Json       @default("{}")
+  enrolled_at DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, program_id])
+  @@map("enrollments")
+}
+
+// Code Submissions
+model Submission {
+  id        String   @id @default(cuid())
+  user_id   String
+  cro_id    String
+  lang      String
+  status    String
+  score     Float?
+  metrics   Json?
+  created_at DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  cro  CRO  @relation(fields: [cro_id], references: [id], onDelete: Cascade)
+
+  @@map("submissions")
+}
+
+// User Progress Tracking
+model Progress {
+  id         String   @id @default(cuid())
+  user_id    String
+  program_id String
+  event      String
+  data       Json
+  created_at DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("progress")
+}
+
+// Reference Materials for RAG
+model Reference {
+  source_id  String   @id
+  title      String?
+  url        String?
+  license    String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("refs")
+}
+
+// Assessment Runs
+model AssessmentRun {
+  id            String    @id @default(cuid())
+  user_id       String
+  assessment_id String
+  run_id        String    @unique
+  started_at    DateTime
+  ends_at       DateTime
+  submitted_at  DateTime?
+  score         Float?
+  breakdown     Json?
+  passed        Boolean?
+  created_at    DateTime  @default(now())
+
+  @@map("assessment_runs")
+}
+
+// OTP Storage for Authentication
+model OTP {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  code      String
+  expires_at DateTime
+  created_at DateTime @default(now())
+
+  @@map("otps")
+}

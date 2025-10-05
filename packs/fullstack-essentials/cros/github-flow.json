@@ -1,0 +1,142 @@
+{
+  "id": "github-flow",
+  "type": "Lesson",
+  "version": "1.0.0",
+  "title": "GitHub Flow",
+  "description": "Master collaborative development with GitHub",
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "instruction",
+      "text": "Fork the repository to your GitHub account",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "gh repo fork owner/repo --clone"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "git remote -v",
+          "pattern": "origin.*your-username"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "task",
+      "text": "Create a feature branch for your changes",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git checkout -b feature/your-feature-name"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "git branch",
+          "pattern": "\\* feature/"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "task",
+      "text": "Make your changes and commit them",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git add ."
+        },
+        {
+          "type": "cmd",
+          "cmd": "git commit -m 'Add feature: your feature description'"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "git log --oneline -1",
+          "pattern": "Add feature:"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "task",
+      "text": "Push your branch and create a pull request",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git push origin feature/your-feature-name"
+        },
+        {
+          "type": "cmd",
+          "cmd": "gh pr create --title 'Add feature: your feature' --body 'Description of changes'"
+        }
+      ],
+      "checks": [
+        {
+          "type": "http",
+          "url": "https://api.github.com/repos/owner/repo/pulls",
+          "method": "GET",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "id": "q1",
+      "kind": "mcq",
+      "prompt": "What is the main purpose of forking a repository?",
+      "choices": [
+        "To create a backup copy",
+        "To contribute to someone else's project",
+        "To delete the original repository",
+        "To change the repository name"
+      ],
+      "answerIndex": 1,
+      "rationale": "Forking creates a personal copy of a repository that you can modify and contribute back to the original project."
+    },
+    {
+      "id": "q2",
+      "kind": "mcq",
+      "prompt": "What is a pull request used for?",
+      "choices": [
+        "To download code from GitHub",
+        "To propose changes to a repository",
+        "To delete branches",
+        "To create new repositories"
+      ],
+      "answerIndex": 1,
+      "rationale": "A pull request is a way to propose changes to a repository and request that they be reviewed and merged."
+    },
+    {
+      "id": "q3",
+      "kind": "short-answer",
+      "prompt": "What command creates a pull request from the command line?",
+      "answer": "gh pr create",
+      "rationale": "The 'gh pr create' command uses the GitHub CLI to create a pull request from the command line."
+    }
+  ],
+  "references": [
+    {
+      "title": "GitHub Flow",
+      "url": "https://docs.github.com/en/get-started/quickstart/github-flow",
+      "author": "GitHub",
+      "license": "MIT"
+    },
+    {
+      "title": "Understanding the GitHub Flow",
+      "url": "https://guides.github.com/introduction/flow/",
+      "author": "GitHub",
+      "license": "MIT"
+    }
+  ],
+  "prerequisites": ["git-101"],
+  "estimated_duration": 45,
+  "difficulty": "intermediate"
+}

@@ -1,0 +1,169 @@
+{
+  "name": "train-in-editor",
+  "displayName": "Train-in-Editor",
+  "description": "Interactive programming education with DS&A, Git, and AI coaching",
+  "version": "0.1.0",
+  "publisher": "learn",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Education", "Other"],
+  "keywords": ["education", "programming", "dsa", "git", "ai", "coaching"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "learn.generateProgram",
+        "title": "Generate Learning Program with AI",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.syncPrograms",
+        "title": "Sync Programs from API",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.selectProgram",
+        "title": "Select Program",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.startLesson",
+        "title": "Start Lesson",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.runCheck",
+        "title": "Run Check",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.nextStep",
+        "title": "Next Step",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.askCoach",
+        "title": "Ask AI Coach",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.applyPatch",
+        "title": "Apply Patch",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.startDSA",
+        "title": "Start DS&A Problem",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.runSample",
+        "title": "Run Sample",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.submit",
+        "title": "Submit Solution",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.renderDiagram",
+        "title": "Render Diagram",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.importPack",
+        "title": "Import Content Pack",
+        "category": "Learn"
+      },
+      {
+        "command": "learn.exportPack",
+        "title": "Export Content Pack",
+        "category": "Learn"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "learn",
+          "title": "Learn",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "learn": [
+        {
+          "id": "learn.programs",
+          "name": "Programs"
+        },
+        {
+          "id": "learn.lessons", 
+          "name": "Lessons"
+        },
+        {
+          "id": "learn.progress",
+          "name": "Progress"
+        },
+        {
+          "id": "learn.dsa",
+          "name": "DS&A"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Train-in-Editor",
+      "properties": {
+        "learn.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "API server base URL"
+        },
+        "learn.telemetryOptIn": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt-in to telemetry collection"
+        },
+        "learn.packPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["packs", "test-packs"],
+          "description": "Paths to search for content packs"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "@learn/schemas": "workspace:*",
+    "@learn/types": "workspace:*",
+    "@learn/ui-webview": "workspace:*",
+    "yauzl": "^3.0.0",
+    "adm-zip": "^0.5.10"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.74.0",
+    "@types/yauzl": "^2.10.0",
+    "@vscode/test-electron": "^2.3.8",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

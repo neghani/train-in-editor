@@ -1,0 +1,106 @@
+{
+  "id": "git-101",
+  "type": "Lesson",
+  "version": "1.0.0",
+  "title": "Git Basics",
+  "description": "Learn the fundamentals of Git version control",
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "instruction",
+      "text": "Initialize a new Git repository",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git init"
+        }
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "path": ".git",
+          "expect": "exists"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "task",
+      "text": "Create your first commit",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git add ."
+        },
+        {
+          "type": "cmd",
+          "cmd": "git commit -m 'Initial commit'"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "git log --oneline",
+          "expect": "1+"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "task",
+      "text": "Create and switch to a new branch",
+      "actions": [
+        {
+          "type": "cmd",
+          "cmd": "git checkout -b feature-branch"
+        }
+      ],
+      "checks": [
+        {
+          "type": "cmd",
+          "cmd": "git branch",
+          "pattern": "\\* feature-branch"
+        }
+      ]
+    }
+  ],
+  "knowledgeChecks": [
+    {
+      "id": "q1",
+      "kind": "mcq",
+      "prompt": "What does HEAD point to in Git?",
+      "choices": [
+        "The staging area",
+        "The current commit",
+        "The remote repository",
+        "The working directory"
+      ],
+      "answerIndex": 1,
+      "rationale": "HEAD is a pointer that points to the current commit in your repository."
+    },
+    {
+      "id": "q2",
+      "kind": "short-answer",
+      "prompt": "What command creates a new branch and switches to it?",
+      "answer": "git checkout -b",
+      "rationale": "The 'git checkout -b' command creates a new branch and immediately switches to it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Pro Git Book - Getting Started",
+      "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+      "author": "Scott Chacon and Ben Straub",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Git Tutorial",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "author": "Git Community",
+      "license": "GPL-2.0"
+    }
+  ],
+  "prerequisites": [],
+  "estimated_duration": 30,
+  "difficulty": "beginner"
+}

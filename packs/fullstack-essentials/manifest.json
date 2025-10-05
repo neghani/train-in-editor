@@ -1,0 +1,16 @@
+{
+  "id": "fullstack-essentials",
+  "title": "Fullstack Development Essentials",
+  "description": "Complete guide to modern fullstack development with Git, GitHub, and DS&A fundamentals",
+  "version": "1.0.0",
+  "author": "Train-in-Editor Team",
+  "created_at": "2025-01-10T00:00:00Z",
+  "cros": [
+    "git-101.json",
+    "github-flow.json",
+    "dsa-two-sum.json"
+  ],
+  "dependencies": [],
+  "tags": ["git", "github", "dsa", "fullstack", "beginner"]
+}
+

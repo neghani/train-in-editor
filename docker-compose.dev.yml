@@ -1,0 +1,128 @@
+version: '3.8'
+
+# Development Docker Compose with hot reload and debugging
+services:
+  # PostgreSQL Database with pgvector extension
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: learn-postgres-dev
+    environment:
+      POSTGRES_DB: learn_db
+      POSTGRES_USER: learn_user
+      POSTGRES_PASSWORD: learn_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d
+      - ./docker/postgres/conf:/etc/postgresql/conf.d
+    networks:
+      - learn-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learn_user -d learn_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis for caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: learn-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - learn-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # pgAdmin for database management (development only)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: learn-pgadmin-dev
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@learn.dev
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_dev_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - learn-network
+    restart: unless-stopped
+
+  # API Server (development with hot reload)
+  api-server:
+    build:
+      context: .
+      dockerfile: ./docker/api-server/Dockerfile.dev
+    container_name: learn-api-server-dev
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://learn_user:learn_password@postgres:5432/learn_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-jwt-secret-key
+      JWT_EXPIRES_IN: 7d
+      API_PORT: 3000
+    ports:
+      - "3000:3000"
+      - "9229:9229"  # Debug port
+    volumes:
+      - ./apps/api-server:/app
+      - /app/node_modules
+      - ./packages:/app/packages
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - learn-network
+    restart: unless-stopped
+    command: npm run dev:debug
+
+  # Sandbox Execution Service (development)
+  sandbox-exec:
+    build:
+      context: .
+      dockerfile: ./docker/sandbox-exec/Dockerfile.dev
+    container_name: learn-sandbox-exec-dev
+    environment:
+      NODE_ENV: development
+      SANDBOX_PORT: 3001
+      DOCKER_SOCKET: /var/run/docker.sock
+    ports:
+      - "3001:3001"
+      - "9230:9230"  # Debug port
+    volumes:
+      - ./apps/sandbox-exec:/app
+      - /app/node_modules
+      - ./packages:/app/packages
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - learn-network
+    restart: unless-stopped
+    privileged: true
+    command: npm run dev:debug
+
+volumes:
+  postgres_dev_data:
+    driver: local
+  redis_dev_data:
+    driver: local
+  pgadmin_dev_data:
+    driver: local
+
+networks:
+  learn-network:
+    driver: bridge

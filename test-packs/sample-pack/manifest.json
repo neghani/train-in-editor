@@ -1,0 +1,13 @@
+{
+  "id": "sample-pack",
+  "title": "Sample Learning Pack",
+  "description": "A sample pack for testing the local registry",
+  "version": "1.0.0",
+  "author": "Test Author",
+  "created_at": "2025-01-10T00:00:00Z",
+  "cros": [
+    "sample-lesson.json"
+  ],
+  "dependencies": [],
+  "tags": ["test", "sample", "beginner"]
+}

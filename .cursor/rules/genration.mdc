@@ -1,0 +1,132 @@
+---
+alwaysApply: true
+---
+
+# Train-in-Editor Project Context Generator
+
+This rule ensures all code generation and development work stays aligned with the project's core documents.
+
+## Always Reference These Documents
+
+### 1. Implementation Plan (`implementation_plan.md`)
+- **12 EPICs** with detailed tasks and acceptance criteria
+- **API contracts** and database schemas
+- **CRO specifications** for content objects
+- **VS Code commands** and context keys
+- **Definition of Done** checklist
+
+### 2. Principles & Best Practices (`PRINCIPLES.md`)
+- **Core principles**: Learner-first, offline-first, security by design
+- **Technology stack**: TypeScript, React, NestJS, PostgreSQL
+- **Code quality standards**: Strict TypeScript, ESLint, 90% test coverage
+- **Architecture patterns**: Monorepo structure, API-first design
+- **Performance targets**: <2s startup, <200ms API response
+
+### 3. TODO Progress Tracking (`TODO.md`)
+- **12 EPICs** with 36+ tasks and sub-tasks
+- **Sprint-0 setup** checklist
+- **Progress summary** tracking
+- **Definition of Done** verification
+
+## Generation Guidelines
+
+### When Creating Code
+1. **Follow the monorepo structure** from PRINCIPLES.md
+2. **Implement tasks** from TODO.md in priority order
+3. **Meet acceptance criteria** from implementation_plan.md
+4. **Use TypeScript strict mode** and proper naming conventions
+5. **Include comprehensive tests** (90%+ coverage target)
+
+### When Planning Features
+1. **Check TODO.md** for existing tasks
+2. **Reference EPIC structure** from implementation_plan.md
+3. **Apply principles** from PRINCIPLES.md
+4. **Update progress** in TODO.md when complete
+
+### When Making Architecture Decisions
+1. **Validate against principles** (learner-first, offline-first, security)
+2. **Ensure alignment** with implementation plan EPICs
+3. **Consider impact** on existing TODO tasks
+4. **Document decisions** following ADR format
+
+## Code Generation Templates
+
+### VS Code Extension Commands
+```typescript
+// Always include these base commands from implementation_plan.md
+const COMMANDS = [
+  'learn.selectProgram', 'learn.startLesson', 'learn.runCheck',
+  'learn.askCoach', 'learn.startDSA', 'learn.submit',
+  'learn.renderDiagram', 'learn.importPack', 'learn.exportPack'
+];
+```
+
+### API Endpoints
+```typescript
+// Always implement these core endpoints from implementation_plan.md
+const API_ENDPOINTS = [
+  'POST /auth/otp', 'POST /auth/verify', 'GET /programs',
+  'POST /enroll', 'GET /content/:id', 'POST /content',
+  'POST /packs/import', 'GET /packs/export', 'GET /rag/search',
+  'POST /coach/answer', 'POST /diagram/synthesize'
+];
+```
+
+### CRO Schemas
+```typescript
+// Always validate against these CRO types from implementation_plan.md
+type CROType = 'Program' | 'Lesson' | 'Quiz' | 'DSAProblem' | 'Assessment' | 'Reference';
+```
+
+## Progress Tracking Integration
+
+### Before Starting Work
+1. **Check TODO.md** for current task status
+2. **Identify next task** in priority order
+3. **Review acceptance criteria** from implementation_plan.md
+4. **Apply relevant principles** from PRINCIPLES.md
+
+### During Development
+1. **Follow coding standards** from PRINCIPLES.md
+2. **Implement acceptance criteria** from implementation_plan.md
+3. **Write tests** meeting 90% coverage target
+4. **Update TODO.md** progress as tasks complete
+
+### After Completion
+1. **Mark tasks complete** in TODO.md
+2. **Verify Definition of Done** from implementation_plan.md
+3. **Update progress summary** in TODO.md
+4. **Document any deviations** or new learnings
+
+## Quality Gates
+
+### Code Quality
+- [ ] TypeScript strict mode enabled
+- [ ] ESLint passes with zero warnings
+- [ ] Prettier formatting applied
+- [ ] 90%+ test coverage achieved
+- [ ] All acceptance criteria met
+
+### Architecture Compliance
+- [ ] Follows monorepo structure
+- [ ] Implements specified API contracts
+- [ ] Uses defined CRO schemas
+- [ ] Meets performance targets
+- [ ] Includes security considerations
+
+### Progress Tracking
+- [ ] TODO.md updated with completion
+- [ ] Progress summary reflects current state
+- [ ] Next tasks clearly identified
+- [ ] Blockers documented if any
+
+## Always Generate With Context
+
+When generating any code, documentation, or planning:
+1. **Reference the specific EPIC** from implementation_plan.md
+2. **Apply relevant principles** from PRINCIPLES.md
+3. **Update corresponding tasks** in TODO.md
+4. **Maintain consistency** across all three documents
+5. **Keep the project** on track for successful delivery
+
+This ensures the Train-in-Editor project stays cohesive, well-planned, and successfully delivered according to the comprehensive specifications.
